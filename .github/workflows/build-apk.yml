@@ -18,6 +18,7 @@ jobs:
           for f in *.zip; do
             unzip -o "$f" -x ".github/*"
           done
+          sed -i "s/'//g" app/src/main/res/values/strings.xml
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
